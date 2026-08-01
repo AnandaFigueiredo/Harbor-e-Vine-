@@ -993,3 +993,36 @@ separado. Não utilizar WhatsApp nem links `wa.me`.
 > By submitting this form, you agree to be contacted by phone, text message,
 > or email about your request. Message and data rates may apply. Consent is not
 > a condition of any purchase.
+
+---
+
+## 22. Correções e direção fotográfica aprovadas — 1º de agosto de 2026
+
+### Formulário
+
+- O formulário não usa mais `action="mailto:"`.
+- A integração é configurada no próprio elemento por `data-endpoint`.
+- Enquanto `data-endpoint` estiver vazio, o formulário permanece em modo de demonstração: valida os campos, informa claramente que não existe endpoint de produção e não simula um envio real.
+- Quando o endpoint for fornecido, o JavaScript envia `FormData` por `POST`, apresenta estados de envio, sucesso e erro, e mantém ligação e SMS como alternativas visíveis.
+- Há um campo honeypot invisível para reduzir spam básico.
+
+### Contraste do latão
+
+- `#7E6339` é o latão escuro destinado a texto sobre pergaminho ou branco.
+- `#A98B5D` continua reservado para fundos Charleston Green, botões, bordas e elementos decorativos que não sejam texto sobre fundo claro.
+- Rótulos de seção, tipos de imóvel, cargos da equipe e demais textos claros foram migrados para `#7E6339`.
+
+### Faixa de números
+
+- O primeiro item agora usa `2011` como número e “Established in Charleston” como complemento, eliminando a repetição do ano.
+
+### Imagens
+
+- A página deixa de ser estritamente um único arquivo: `index.html` continua autocontido em código, mas as fotografias ficam em `/img`.
+- Todas as fotografias estão em WebP e têm duas variantes: 800 px e 1600 px.
+- A imagem do hero não usa lazy loading e recebe `fetchpriority="high"`.
+- Todas as imagens abaixo da primeira dobra usam `loading="lazy"`, `decoding="async"`, `srcset` e `sizes`.
+- As imagens selecionadas são identificadas pelo Pexels como Charleston, Johns Island, Isle of Palms ou Folly Beach; não foram usadas casas suburbanas genéricas.
+- Não há rostos de banco na equipe. Permanecem os monogramas MV, EC, PR e WT.
+- Nenhuma foto selecionada contém pessoa identificável em primeiro plano.
+- As páginas originais e os fotógrafos estão registrados em `IMAGE_CREDITS.md`.

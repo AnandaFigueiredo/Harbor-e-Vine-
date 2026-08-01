@@ -9,7 +9,9 @@
   <meta property="og:description" content="A more personal way to buy, sell, and settle into Charleston.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://harborandvine.com">
+  <meta property="og:image" content="https://harborandvine.com/img/hero-charleston-1600.webp">
   <link rel="canonical" href="https://harborandvine.com">
+  <link rel="preload" as="image" href="img/hero-charleston-800.webp" imagesrcset="img/hero-charleston-800.webp 800w, img/hero-charleston-1600.webp 1600w" imagesizes="(max-width: 1100px) 84vw, 38vw">
   <title>Harbor &amp; Vine Realty | Charleston, South Carolina</title>
   <style>
     :root {
@@ -18,6 +20,7 @@
       --blue: #9DBDB6;
       --parchment: #F4F0E8;
       --brass: #A98B5D;
+      --brass-text: #7E6339;
       --white: #FFFFFF;
       --body: #3A443E;
       --line: rgba(22, 36, 29, .16);
@@ -112,7 +115,7 @@
       gap: .75rem;
       align-items: center;
       margin-bottom: 1.25rem;
-      color: var(--brass);
+      color: var(--brass-text);
       font-size: .75rem;
       font-weight: 700;
       line-height: 1.2;
@@ -398,15 +401,17 @@
       border: 1px solid rgba(157,189,182,.42);
       border-radius: inherit;
       content: "";
+      z-index: 1;
+      pointer-events: none;
     }
 
-    .hero-frame svg {
+    .hero-frame img {
       position: absolute;
-      width: 115%;
-      max-width: none;
-      right: -8%;
-      bottom: -1%;
-      opacity: .9;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 54% center;
     }
 
     .hero-note {
@@ -425,7 +430,7 @@
     .hero-note small {
       display: block;
       margin-bottom: .3rem;
-      color: var(--brass);
+      color: var(--brass-text);
       font-size: .64rem;
       font-weight: 750;
       letter-spacing: .14em;
@@ -524,18 +529,20 @@
         linear-gradient(145deg, transparent 55%, rgba(169,139,93,.22)),
         linear-gradient(45deg, rgba(157,189,182,.08), transparent 48%);
       content: "";
+      z-index: 1;
+      pointer-events: none;
     }
 
-    .property-visual svg {
+    .property-visual img {
       position: absolute;
-      width: 110%;
-      max-width: none;
-      right: -5%;
-      bottom: -2%;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
       transition: transform .45s ease;
     }
 
-    .property-card:hover .property-visual svg { transform: scale(1.018); }
+    .property-card:hover .property-visual img { transform: scale(1.018); }
 
     .property-tag {
       position: absolute;
@@ -548,18 +555,6 @@
       font-size: .62rem;
       font-weight: 800;
       letter-spacing: .11em;
-      text-transform: uppercase;
-    }
-
-    .photo-note {
-      position: absolute;
-      z-index: 2;
-      right: 1rem;
-      bottom: .8rem;
-      color: rgba(255,255,255,.6);
-      font-size: .58rem;
-      font-weight: 700;
-      letter-spacing: .12em;
       text-transform: uppercase;
     }
 
@@ -580,7 +575,7 @@
     }
 
     .property-type {
-      color: var(--brass);
+      color: var(--brass-text);
       font-size: .63rem;
       font-weight: 750;
       letter-spacing: .09em;
@@ -648,6 +643,7 @@
 
     .relocation h2, .relocation h3 { color: var(--white); }
     .relocation .section-intro { color: rgba(255,255,255,.68); }
+    .relocation .eyebrow, .seller .eyebrow { color: var(--brass); }
 
     .process-list {
       display: grid;
@@ -687,9 +683,67 @@
     /* Neighborhoods */
     .neighborhoods { padding-block: var(--section); }
 
+    .area-photo-grid {
+      display: grid;
+      margin: clamp(2.5rem, 5vw, 4.5rem) 0 1.5rem;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(.75rem, 1.5vw, 1.25rem);
+    }
+
+    .area-photo {
+      position: relative;
+      min-height: clamp(18rem, 34vw, 28rem);
+      margin: 0;
+      overflow: hidden;
+      background: var(--green-2);
+    }
+
+    .area-photo::after {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 48%, rgba(22,36,29,.84));
+      content: "";
+    }
+
+    .area-photo img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .5s ease;
+    }
+
+    .area-photo:hover img { transform: scale(1.025); }
+
+    .area-photo figcaption {
+      position: absolute;
+      z-index: 1;
+      right: 1.25rem;
+      bottom: 1.15rem;
+      left: 1.25rem;
+      color: var(--white);
+    }
+
+    .area-photo figcaption span {
+      display: block;
+      margin-bottom: .25rem;
+      color: var(--brass);
+      font-size: .62rem;
+      font-weight: 800;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    .area-photo figcaption strong {
+      font-family: var(--serif);
+      font-size: clamp(1.25rem, 2vw, 1.75rem);
+      font-weight: 400;
+    }
+
     .area-grid {
       display: grid;
-      margin-top: clamp(2.5rem, 5vw, 4.5rem);
+      margin-top: 0;
       grid-template-columns: repeat(2, 1fr);
       border-top: 1px solid var(--line);
       border-left: 1px solid var(--line);
@@ -720,7 +774,7 @@
     .area-index {
       display: block;
       margin-bottom: 4.5rem;
-      color: var(--brass);
+      color: var(--brass-text);
       font-family: var(--serif);
     }
 
@@ -813,7 +867,7 @@
     .person-role {
       display: block;
       margin-bottom: .45rem;
-      color: var(--brass);
+      color: var(--brass-text);
       font-size: .62rem;
       font-weight: 750;
       letter-spacing: .11em;
@@ -906,7 +960,7 @@
     }
 
     .contact-detail span {
-      color: var(--brass);
+      color: var(--brass-text);
       font-size: .63rem;
       font-weight: 750;
       letter-spacing: .12em;
@@ -1012,6 +1066,21 @@
       margin: 0;
       color: var(--green);
       font-size: .76rem;
+    }
+
+    .form-status[data-state="error"] { color: #7B2F2F; }
+    .form-status[data-state="success"] { color: #315C47; }
+    .button:disabled { opacity: .65; cursor: wait; }
+
+    .honeypot {
+      position: absolute !important;
+      width: 1px !important;
+      height: 1px !important;
+      padding: 0 !important;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0 !important;
     }
 
     /* Footer */
@@ -1276,6 +1345,22 @@
       h1 { font-size: clamp(3.1rem, 15vw, 5rem); }
       .hero::after { display: none; }
 
+      .nav-shell {
+        position: relative;
+        display: flex;
+        gap: .6rem;
+      }
+      .nav-shell > .brand { min-width: 0; gap: .55rem; }
+      .nav-shell .brand-name { font-size: 1.05rem; }
+      .header-call-mobile { margin: 0 3.35rem 0 auto; }
+      .menu-toggle {
+        position: absolute;
+        z-index: 2;
+        top: 50%;
+        right: var(--pad);
+        display: block !important;
+        transform: translateY(-50%);
+      }
       .brand-place { display: none; }
       .hero-grid { padding-top: 3.5rem; gap: 2.8rem; }
       .hero-actions { display: grid; grid-template-columns: 1fr; }
@@ -1303,7 +1388,7 @@
       .property-card:first-child .property-visual,
       .property-card:nth-child(2) .property-visual { min-height: 19rem; }
 
-      .area-grid, .team-grid, .form-grid, .coverage { grid-template-columns: 1fr; }
+      .area-photo-grid, .area-grid, .team-grid, .form-grid, .coverage { grid-template-columns: 1fr; }
       .field--full { grid-column: auto; }
       .area { min-height: 17rem; }
 
@@ -1445,15 +1530,17 @@
           </div>
         </div>
 
-        <div class="hero-art" aria-label="Architectural placeholder for client-supplied Charleston photography">
+        <div class="hero-art">
           <div class="hero-frame">
-            <svg viewBox="0 0 640 760" aria-hidden="true">
-              <path fill="none" stroke="currentColor" stroke-width="2" opacity=".25" d="M48 630h544M86 630V340l234-172 234 172v290M145 630V390h350v240M190 630V436h106v194M344 630V436h106v194M238 390V278h164v112M320 168V88"/>
-              <path fill="none" stroke="#A98B5D" stroke-width="2" opacity=".8" d="M58 632c74-62 136-91 206-88 85 3 132 60 208 57 40-2 77-17 112-45M105 341h430M151 390h338"/>
-              <path fill="none" stroke="#F4F0E8" stroke-width="3" opacity=".75" d="M201 630V449h84v181M355 630V449h84v181M255 369c0-34 28-62 62-62s62 28 62 62"/>
-              <circle cx="320" cy="88" r="5" fill="#A98B5D"/>
-              <path fill="#9DBDB6" opacity=".08" d="M86 340 320 168l234 172v290H86z"/>
-            </svg>
+            <img
+              src="img/hero-charleston-800.webp"
+              srcset="img/hero-charleston-800.webp 800w, img/hero-charleston-1600.webp 1600w"
+              sizes="(max-width: 1100px) 84vw, 38vw"
+              width="1600"
+              height="1067"
+              alt="Colorful historic Charleston homes with shutters, palm trees, and decorative ironwork"
+              fetchpriority="high"
+              decoding="async">
           </div>
           <div class="hero-note">
             <small>Founded in 2011</small>
@@ -1467,7 +1554,7 @@
       <div class="container trust-grid">
         <div class="trust-item">
           <span class="trust-index" aria-hidden="true">2011</span>
-          <p>Serving Charleston since 2011</p>
+          <p>Established in Charleston</p>
         </div>
         <div class="trust-item">
           <span class="trust-index" aria-hidden="true">180+</span>
@@ -1490,17 +1577,12 @@
           <a class="text-link" href="#contact">Tell us what you’re looking for</a>
         </div>
 
-        <!-- Preview inventory. Replace the content and architectural placeholders with the approved listing feed and client photos before launch. -->
+        <!-- Preview inventory. Replace the sample content and photography with the approved listing feed and client photos before launch. -->
         <div class="listing-grid">
           <article class="property-card">
             <div class="property-visual">
               <span class="property-tag">Sample preview</span>
-              <svg viewBox="0 0 700 500" aria-hidden="true">
-                <path fill="none" stroke="currentColor" stroke-width="2" opacity=".45" d="M35 430h630M95 430V230l255-150 255 150v200M145 430V260h410v170M190 430V300h115v130M395 430V300h115v130M274 260v-74h152v74"/>
-                <path fill="none" stroke="#A98B5D" stroke-width="3" opacity=".8" d="M57 432c116-75 206-90 290-46 91 47 171 42 296-24"/>
-                <path fill="none" stroke="#F4F0E8" stroke-width="2" opacity=".65" d="M202 430V315h90v115M408 430V315h90v115M292 243c0-32 26-58 58-58s58 26 58 58"/>
-              </svg>
-              <span class="photo-note">Client photography forthcoming</span>
+              <img src="img/listing-historic-800.webp" srcset="img/listing-historic-800.webp 800w, img/listing-historic-1600.webp 1600w" sizes="(max-width: 640px) 100vw, 50vw" width="800" height="1200" alt="Historic Charleston residence with a palm tree and ornate balcony" loading="lazy" decoding="async">
             </div>
             <div class="property-content">
               <div class="property-top">
@@ -1518,35 +1600,25 @@
           <article class="property-card">
             <div class="property-visual">
               <span class="property-tag">Sample preview</span>
-              <svg viewBox="0 0 700 500" aria-hidden="true">
-                <path fill="none" stroke="currentColor" stroke-width="2" opacity=".45" d="M30 430h640M84 430V250h532v180M122 250l76-94h304l76 94M151 430V285h398v145M205 430V320h104v110M391 430V320h104v110M350 156V92"/>
-                <path fill="none" stroke="#A98B5D" stroke-width="3" opacity=".8" d="M42 430c93-45 184-49 278-11 96 39 205 37 338-19"/>
-                <path fill="none" stroke="#F4F0E8" stroke-width="2" opacity=".65" d="M218 430v-95h78v95M404 430v-95h78v95M269 239c0-44 36-80 81-80s81 36 81 80"/>
-              </svg>
-              <span class="photo-note">Client photography forthcoming</span>
+              <img src="img/listing-charleston-800.webp" srcset="img/listing-charleston-800.webp 800w, img/listing-charleston-1600.webp 1600w" sizes="(max-width: 640px) 100vw, 50vw" width="800" height="533" alt="Pink and gray historic homes in Charleston with black shutters and iron balconies" loading="lazy" decoding="async">
             </div>
             <div class="property-content">
               <div class="property-top">
                 <span class="property-price">$3,150,000</span>
-                <span class="property-type">Coastal home</span>
+                <span class="property-type">Historic residence</span>
               </div>
-              <h3>Sullivan’s Island · South Carolina</h3>
+              <h3>Harleston Village · Charleston</h3>
               <ul class="property-meta" aria-label="Property details">
                 <li>5 beds</li><li>4 baths</li><li>3,760 sq ft</li>
               </ul>
-              <a class="text-link tour-link" href="#contact" data-property="Sullivan's Island coastal home">Request a tour</a>
+              <a class="text-link tour-link" href="#contact" data-property="Harleston Village residence">Request a tour</a>
             </div>
           </article>
 
           <article class="property-card">
             <div class="property-visual">
               <span class="property-tag">Sample preview</span>
-              <svg viewBox="0 0 700 500" aria-hidden="true">
-                <path fill="none" stroke="currentColor" stroke-width="2" opacity=".45" d="M30 430h640M112 430V238h476v192M155 238l195-126 195 126M164 430V270h372v160M215 430V310h100v120M385 430V310h100v120"/>
-                <path fill="none" stroke="#A98B5D" stroke-width="3" opacity=".8" d="M44 432c112-71 207-76 298-17 76 49 181 50 314-8"/>
-                <path fill="none" stroke="#F4F0E8" stroke-width="2" opacity=".65" d="M229 430v-105h72v105M399 430v-105h72v105M293 251c0-31 25-57 57-57s57 26 57 57"/>
-              </svg>
-              <span class="photo-note">Client photography forthcoming</span>
+              <img src="img/listing-johns-island-800.webp" srcset="img/listing-johns-island-800.webp 800w, img/listing-johns-island-1600.webp 1600w" sizes="(max-width: 640px) 100vw, 50vw" width="800" height="600" alt="The historic Angel Oak on Johns Island, South Carolina" loading="lazy" decoding="async">
             </div>
             <div class="property-content">
               <div class="property-top">
@@ -1564,12 +1636,7 @@
           <article class="property-card">
             <div class="property-visual">
               <span class="property-tag">Sample preview</span>
-              <svg viewBox="0 0 700 500" aria-hidden="true">
-                <path fill="none" stroke="currentColor" stroke-width="2" opacity=".45" d="M30 430h640M95 430V254h510v176M135 254l72-86h286l72 86M153 430V286h394v144M200 430V322h102v108M398 430V322h102v108M350 168V95"/>
-                <path fill="none" stroke="#A98B5D" stroke-width="3" opacity=".8" d="M49 432c112-38 215-25 306 28 78 45 173 31 300-36"/>
-                <path fill="none" stroke="#F4F0E8" stroke-width="2" opacity=".65" d="M213 430v-94h76v94M411 430v-94h76v94M285 246c0-36 29-65 65-65s65 29 65 65"/>
-              </svg>
-              <span class="photo-note">Client photography forthcoming</span>
+              <img src="img/listing-isle-of-palms-800.webp" srcset="img/listing-isle-of-palms-800.webp 800w, img/listing-isle-of-palms-1600.webp 1600w" sizes="(max-width: 640px) 100vw, 50vw" width="800" height="1200" alt="Aerial view of the Isle of Palms shoreline at sunset" loading="lazy" decoding="async">
             </div>
             <div class="property-content">
               <div class="property-top">
@@ -1628,6 +1695,21 @@
         <p class="eyebrow">A place for every pace</p>
         <h2>Know where you’re landing.</h2>
         <p class="section-intro">We focus on a select group of Charleston communities and help you see beyond the listing photos—toward the life each place makes possible.</p>
+
+        <div class="area-photo-grid" aria-label="Charleston area highlights">
+          <figure class="area-photo">
+            <img src="img/area-historic-800.webp" srcset="img/area-historic-800.webp 800w, img/area-historic-1600.webp 1600w" sizes="(max-width: 640px) 100vw, 33vw" width="800" height="1200" alt="Colorful historic Charleston facades with traditional lanterns" loading="lazy" decoding="async">
+            <figcaption><span>Historic streets</span><strong>Downtown Charleston</strong></figcaption>
+          </figure>
+          <figure class="area-photo">
+            <img src="img/area-marsh-800.webp" srcset="img/area-marsh-800.webp 800w, img/area-marsh-1600.webp 1600w" sizes="(max-width: 640px) 100vw, 33vw" width="800" height="450" alt="Winding tidal creeks through Charleston Lowcountry marshland" loading="lazy" decoding="async">
+            <figcaption><span>Lowcountry landscape</span><strong>Tidal marshes</strong></figcaption>
+          </figure>
+          <figure class="area-photo">
+            <img src="img/area-folly-beach-800.webp" srcset="img/area-folly-beach-800.webp 800w, img/area-folly-beach-1600.webp 1600w" sizes="(max-width: 640px) 100vw, 33vw" width="800" height="533" alt="Wooden Folly Beach pier extending over the Atlantic shoreline" loading="lazy" decoding="async">
+            <figcaption><span>Island life</span><strong>Folly Beach</strong></figcaption>
+          </figure>
+        </div>
 
         <div class="area-grid">
           <article class="area">
@@ -1757,9 +1839,14 @@
           </div>
         </div>
 
-        <form id="contact-form" action="mailto:hello@harborandvine.com" method="post" enctype="text/plain">
+        <!-- Set data-endpoint to the production form/CRM URL. When empty, the form stays in safe demonstration mode. -->
+        <form id="contact-form" method="post" data-endpoint="" data-demo-message="Demo mode: your message was validated, but no production endpoint is connected yet.">
           <p class="eyebrow">3 · Send a message</p>
           <h3>Write to our team anytime.</h3>
+          <div class="honeypot" aria-hidden="true">
+            <label for="website">Leave this field empty</label>
+            <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
           <div class="form-grid">
             <div class="field">
               <label for="name">Full name</label>
@@ -1915,25 +2002,55 @@
         });
       });
 
-      form.addEventListener("submit", (event) => {
+      form.addEventListener("submit", async (event) => {
         event.preventDefault();
         if (!form.reportValidity()) return;
         const data = new FormData(form);
-        const subject = `Harbor & Vine website inquiry: ${data.get("interest")}`;
-        const body = [
-          `Name: ${data.get("name")}`,
-          `Email: ${data.get("email")}`,
-          `Phone: ${data.get("phone") || "Not provided"}`,
-          `Interest: ${data.get("interest")}`,
-          `Property or neighborhood: ${data.get("property") || "Not specified"}`,
-          "",
-          data.get("message")
-        ].join("\n");
-        status.textContent = "Opening your email app…";
-        window.location.href = `mailto:hello@harborandvine.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        const endpoint = form.dataset.endpoint.trim();
+        const submitButton = form.querySelector('button[type="submit"]');
+
+        status.dataset.state = "";
+
+        if (data.get("website")) {
+          status.textContent = "Thank you. Your message has been received.";
+          status.dataset.state = "success";
+          return;
+        }
+
+        if (!endpoint) {
+          status.textContent = form.dataset.demoMessage;
+          status.dataset.state = "success";
+          return;
+        }
+
+        submitButton.disabled = true;
+        submitButton.setAttribute("aria-busy", "true");
+        status.textContent = "Sending your message…";
+
+        try {
+          const response = await fetch(endpoint, {
+            method: form.method || "POST",
+            headers: { Accept: "application/json" },
+            body: data
+          });
+
+          if (!response.ok) throw new Error(`Request failed with status ${response.status}`);
+
+          form.reset();
+          status.textContent = "Thank you. A Harbor & Vine agent will follow up soon.";
+          status.dataset.state = "success";
+        } catch (error) {
+          console.error("Contact form submission failed:", error);
+          status.textContent = "We couldn’t send your message. Please call (843) 555-0164 or text (843) 555-0177.";
+          status.dataset.state = "error";
+        } finally {
+          submitButton.disabled = false;
+          submitButton.removeAttribute("aria-busy");
+        }
       });
 
       document.querySelector("#year").textContent = new Date().getFullYear();
+
     })();
   </script>
 </body>
